@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahid Hasan Shuvo — SEO Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213D;
+    --ink-soft:#4B5163;
+    --paper:#EFEDE6;
+    --paper-raised:#FFFFFF;
+    --emerald:#1F8A5F;
+    --emerald-soft:#E4F1EA;
+    --amber:#D9A441;
+    --line:#D9D6CC;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- Browser chrome hero ---------- */
+  .browser{
+    max-width:920px;
+    margin:36px auto 0;
+    padding:0 28px;
+  }
+  .chrome{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:14px 14px 0 0;
+    padding:12px 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--line);}
+  .addr{
+    flex:1;
+    margin-left:10px;
+    background:var(--paper);
+    border-radius:20px;
+    padding:6px 16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    letter-spacing:0.2px;
+  }
+  .searchbar{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-top:none;
+    padding:22px 22px 26px;
+  }
+  .searchbar .q{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+    padding-bottom:16px;
+    margin-bottom:20px;
+  }
+  .searchbar .q span{color:var(--ink);font-weight:500;}
+  .result-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--emerald);
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .result-url{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:#5b7a3a;
+    margin-bottom:6px;
+  }
+  h1.result-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(28px,4.4vw,42px);
+    line-height:1.12;
+    margin:0 0 10px;
+    color:#1a0dab;
+    letter-spacing:-0.01em;
+  }
+  .result-desc{
+    font-size:16px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    max-width:60ch;
+    margin:0 0 18px;
+  }
+  .rank-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--emerald-soft);
+    color:var(--emerald);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    padding:6px 12px;
+    border-radius:100px;
+    font-weight:500;
+  }
+  .rank-badge svg{width:12px;height:12px;}
+
+  section{padding:64px 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--emerald);
+    margin:0 0 10px;
+  }
+  h2.section-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(24px,3.2vw,32px);
+    margin:0 0 28px;
+    letter-spacing:-0.01em;
+  }
+  .divider{border:none;border-top:1px solid var(--line);margin:0;}
+
+  /* profile */
+  .profile-block{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;}
+  .profile-photo{
+    width:132px;height:132px;border-radius:16px;
+    overflow:hidden;flex-shrink:0;
+    border:1px solid var(--line);
+    background:var(--paper-raised);
+  }
+  .profile-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .profile-main{flex:1;min-width:240px;}
+  .profile-text{font-size:17px;line-height:1.7;color:var(--ink-soft);max-width:66ch;}
+  .contact-row{
+    display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);
+  }
+  .contact-row a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);}
+
+  /* skills */
+  .tag-cloud{display:flex;flex-wrap:wrap;gap:10px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    padding:8px 14px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--paper-raised);
+    color:var(--ink);
+  }
+  .tag.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+  /* projects */
+  .project{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 30px;
+    margin-bottom:22px;
+  }
+  .project-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    flex-wrap:wrap;gap:8px 16px;
+    margin-bottom:6px;
+  }
+  .project-name{font-family:'Fraunces',serif;font-weight:600;font-size:21px;}
+  .project-status{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.4px;
+    text-transform:uppercase;color:var(--amber);
+  }
+  .project-scope{color:var(--ink-soft);font-size:14px;margin-bottom:18px;}
+  .metric-row{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:16px;}
+  .metric .num{
+    font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:var(--emerald);display:block;
+  }
+  .metric .label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.3px;}
+  .project-notes{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:0;}
+  .sparkline{margin-top:14px;}
+
+  /* education */
+  .edu-card{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;
+    background:var(--paper-raised);border:1px solid var(--line);border-radius:14px;
+    padding:22px 26px;
+  }
+  .edu-degree{font-family:'Fraunces',serif;font-weight:600;font-size:18px;}
+  .edu-school{color:var(--ink-soft);font-size:14.5px;margin-top:4px;}
+  .edu-year{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);align-self:center;}
+
+  /* footer/cta */
+  footer{
+    background:var(--ink);color:var(--paper);
+    padding:64px 0 44px;
+    margin-top:20px;
+  }
+  footer .eyebrow{color:var(--amber);}
+  footer h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,36px);
+    margin:0 0 18px;letter-spacing:-0.01em;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--amber);
+    color:var(--ink);
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:500;
+    font-size:14px;
+    padding:14px 26px;
+    border-radius:8px;
+    text-decoration:none;
+    margin-top:6px;
+  }
+  .foot-contacts{
+    margin-top:36px;
+    display:flex;flex-wrap:wrap;gap:10px 26px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:#B9BFCF;
+    border-top:1px solid #2A3454;padding-top:22px;
+  }
+  .foot-contacts a{color:#EFEDE6;text-decoration:none;}
+
+  @media (max-width:600px){
+    section{padding:44px 0;}
+    .searchbar{padding:18px 16px 22px;}
+    .project{padding:22px 20px;}
+    .metric-row{gap:20px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="browser">
+    <div class="chrome">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="addr">🔒 search.example / results</div>
+    </div>
+    <div class="searchbar">
+      <div class="q">Searching for: <span>seo specialist for hire, khulna bangladesh</span></div>
+      <div class="result-eyebrow">Sponsored by results, not promises</div>
+      <div class="result-url">nahidhasanshuvo.com › seo-specialist</div>
+      <h1 class="result-title">Nahid Hasan Shuvo — SEO Specialist</h1>
+      <p class="result-desc">Technical SEO, on-page/off-page optimization, local SEO, content and link-building strategy. Currently managing active organic-growth projects for clients in the US and Bangladesh.</p>
+      <span class="rank-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>
+        Ranking #1 for reliability
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <section id="profile">
+      <hr class="divider">
+      <div style="height:40px"></div>
+      <p class="eyebrow">Profile</p>
+      <div class="profile-block">
+        <div class="profile-photo">
+          <img src="profile.jpg" alt="Nahid Hasan Shuvo">
+        </div>
+        <div class="profile-main">
+          <p class="profile-text">SEO specialist with hands-on experience driving organic growth for client websites through technical SEO, on-page and off-page optimization, content strategy, and link building. Currently a BBA (Marketing) student, pairing academic marketing training with practical, results-driven SEO execution across live client accounts.</p>
+          <div class="contact-row">
+            <span>Khulna, Bangladesh</span>
+            <a href="tel:+8801984281241">+880 1984-281241</a>
+            <a href="mailto:nahidhshouvo@gmail.com">nahidhshouvo@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <hr class="divider">
+      <div style="height:40px"></div>
+      <p class="eyebrow">Skills</p>
+      <div class="tag-cloud">
+        <span class="tag primary">Technical SEO</span>
+        <span class="tag">On-Page SEO</span>
+        <span class="tag">Off-Page SEO</span>
+        <span class="tag">Local SEO</span>
+        <span class="tag">Content Strategy</span>
+        <span class="tag">Link Building</span>
+        <span class="tag">PPC</span>
+        <span class="tag">Google Search Console</span>
+        <span class="tag">Google Analytics</span>
+      </div>
+    </section>
+
+    <section id="work">
+      <hr class="divider">
+      <div style="height:40px"></div>
+      <p class="eyebrow">Case Studies</p>
+      <h2 class="section-title">Active &amp; recent client work</h2>
+
+      <div class="project">
+        <div class="project-head">
+          <span class="project-name">allcityadjusting.com</span>
+          <span class="project-status">SEO Services Provided</span>
+        </div>
+        <div class="project-scope">Full-funnel SEO engagement focused on organic traffic recovery and growth.</div>
+        <div class="metric-row">
+          <div class="metric"><span class="num">+150%</span><span class="label">Traffic Increase</span></div>
+        </div>
+        <p class="project-notes">Delivered through a combination of on-page fixes, off-page authority building, and technical SEO cleanup.</p>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <span class="project-name">aboveall.limo</span>
+          <span class="project-status">Current · Ongoing</span>
+        </div>
+        <div class="project-scope">Active engagement, tracked and reported via Google Search Console.</div>
+        <div class="metric-row">
+          <div class="metric"><span class="num">67</span><span class="label">Clicks (3 mo)</span></div>
+          <div class="metric"><span class="num">28.7K</span><span class="label">Impressions (3 mo)</span></div>
+        </div>
+        <svg class="sparkline" viewBox="0 0 560 60" width="100%" height="60" preserveAspectRatio="none">
+          <polyline points="0,50 40,44 80,46 120,38 160,40 200,30 240,34 280,20 320,26 360,14 400,22 440,10 480,16 520,6 560,12"
+            fill="none" stroke="#1F8A5F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="project-notes">Clicks and impressions trending upward over the last three months; current focus is improving average position and click-through rate.</p>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <span class="project-name">news.getdelmar.com</span>
+          <span class="project-status">Current · Ongoing</span>
+        </div>
+        <div class="project-scope">Ongoing SEO support for an AC (air conditioning) services business.</div>
+        <p class="project-notes">Continuous optimization to build and sustain organic search visibility.</p>
+      </div>
+    </section>
+
+    <section id="education">
+      <hr class="divider">
+      <div style="height:40px"></div>
+      <p class="eyebrow">Education</p>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">BBA — Marketing</div>
+          <div class="edu-school">Government Azam Khan Commerce College</div>
+        </div>
+        <div class="edu-year">3rd Year</div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p class="eyebrow">Let's work together</p>
+      <h2>Looking for an SEO specialist<br>who reports real numbers?</h2>
+      <a class="cta-btn" href="mailto:nahidhshouvo@gmail.com">Email nahidhshouvo@gmail.com</a>
+      <div class="foot-contacts">
+        <span>Khulna, Bangladesh</span>
+        <a href="tel:+8801984281241">+880 1984-281241</a>
+        <a href="mailto:nahidhshouvo@gmail.com">nahidhshouvo@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
